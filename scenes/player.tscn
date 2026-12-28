@@ -84,7 +84,6 @@ script = ExtResource("1_dqkch")
 sprite_frames = SubResource("SpriteFrames_clacw")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.5245743
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1813180827]
 position = Vector2(4, 8)

@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://cag71hrc543ls"]
 
-[ext_resource type="Texture2D" path="res://assets/background/sky.png" id="1_w8frs"]
-[ext_resource type="Texture2D" path="res://assets/background/hills_far.png" id="2_mx8sn"]
-[ext_resource type="Texture2D" path="res://assets/background/hills_near.png" id="3_ppgk2"]
+[ext_resource type="Texture2D" uid="uid://d0ehciwpa1881" path="res://background/sky.png" id="1_mx8sn"]
+[ext_resource type="Texture2D" uid="uid://co8f3arie62r6" path="res://sprites/searchlight_mount.png" id="3_klq6b"]
+[ext_resource type="Script" uid="uid://ct77omvww2ovy" path="res://scripts/lamp.gd" id="3_t1rx8"]
+[ext_resource type="Texture2D" uid="uid://bgxfvorhjelkq" path="res://sprites/sweep_beam.png" id="4_b121j"]
 [ext_resource type="PackedScene" uid="uid://dulwjyq8fwy3u" path="res://scenes/player.tscn" id="4_ppgk2"]
 [ext_resource type="Texture2D" uid="uid://bkeai07c20o3e" path="res://sprites/tile_dirt.png" id="5_2r41h"]
+[ext_resource type="Texture2D" uid="uid://buywkjuejxbnd" path="res://background/hills_far.png" id="5_klq6b"]
+[ext_resource type="Texture2D" uid="uid://c12ukcef802ya" path="res://sprites/searchlight_head.png" id="5_olg7q"]
 [ext_resource type="Texture2D" uid="uid://cofwnwyo0psr0" path="res://sprites/tile_grass.png" id="6_2r41h"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_klq6b"]
+[ext_resource type="Texture2D" uid="uid://cy64vgto0tl2m" path="res://background/hills_near.png" id="6_b121j"]
+[ext_resource type="Texture2D" uid="uid://cbd5sofscyksj" path="res://sprites/light_pool.png" id="6_t1rx8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b121j"]
 texture = ExtResource("5_2r41h")
@@ -29,36 +32,86 @@ sources/1 = SubResource("TileSetAtlasSource_8c41q")
 
 [node name="Level" type="Node2D" unique_id=1696018824]
 
-[node name="Background" type="Node2D" parent="." unique_id=2081392913]
+[node name="Lamp1" type="Node2D" parent="." unique_id=331375830]
+position = Vector2(-855, -257)
+script = ExtResource("3_t1rx8")
 
-[node name="sky" type="Sprite2D" parent="Background" unique_id=1367608088]
-position = Vector2(44, 111)
-texture = ExtResource("1_w8frs")
-centered = false
+[node name="Mount" type="Sprite2D" parent="Lamp1" unique_id=624255956]
+texture = ExtResource("3_klq6b")
+offset = Vector2(0, 110)
 
-[node name="far" type="Sprite2D" parent="Background" unique_id=219521794]
-position = Vector2(-572, -766)
-texture = ExtResource("2_mx8sn")
-centered = false
+[node name="Beam" type="Area2D" parent="Lamp1" unique_id=1308621103 groups=["lamp"]]
+collision_layer = 0
+collision_mask = 2
 
-[node name="near" type="Sprite2D" parent="Background" unique_id=1498043635]
-position = Vector2(-570, -772)
-texture = ExtResource("3_ppgk2")
-centered = false
+[node name="Light" type="Sprite2D" parent="Lamp1/Beam" unique_id=1163400830]
+position = Vector2(-877, -605)
+texture = ExtResource("4_b121j")
 
-[node name="Ground" type="Node2D" parent="." unique_id=197696648]
+[node name="Head" type="Sprite2D" parent="Lamp1/Beam" unique_id=1853818599]
+texture = ExtResource("5_olg7q")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1234626599]
-shape = SubResource("RectangleShape2D_klq6b")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Lamp1/Beam" unique_id=95651740]
+
+[node name="Pool" type="Sprite2D" parent="Lamp1" unique_id=1229390358]
+z_index = 3
+texture = ExtResource("6_t1rx8")
+
+[node name="Lamp2" type="Node2D" parent="." unique_id=1335577814]
+position = Vector2(-106, -267)
+script = ExtResource("3_t1rx8")
+phase = 0.5
+
+[node name="Mount" type="Sprite2D" parent="Lamp2" unique_id=853158321]
+texture = ExtResource("3_klq6b")
+offset = Vector2(0, 110)
+
+[node name="Beam" type="Area2D" parent="Lamp2" unique_id=1200997456 groups=["lamp"]]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Light" type="Sprite2D" parent="Lamp2/Beam" unique_id=2062751673]
+position = Vector2(-877, -605)
+texture = ExtResource("4_b121j")
+
+[node name="Head" type="Sprite2D" parent="Lamp2/Beam" unique_id=918416255]
+texture = ExtResource("5_olg7q")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Lamp2/Beam" unique_id=904004234]
+
+[node name="Pool" type="Sprite2D" parent="Lamp2" unique_id=1780458854]
+z_index = 3
+texture = ExtResource("6_t1rx8")
 
 [node name="Player" parent="." unique_id=941967920 instance=ExtResource("4_ppgk2")]
-position = Vector2(-676, -332)
+position = Vector2(-1316, -111)
 collision_layer = 3
 collision_mask = 3
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=808860695]
-position = Vector2(-7, 2)
-position_smoothing_enabled = true
+position = Vector2(300, -172)
+zoom = Vector2(1.27, 1.27)
+
+[node name="Background" type="Node2D" parent="Player" unique_id=2081392913]
+z_index = -2
+z_as_relative = false
+position = Vector2(1110, 266)
+scale = Vector2(1.2, 1.2)
+
+[node name="sky" type="Sprite2D" parent="Player/Background" unique_id=364427828]
+position = Vector2(-1316, -722)
+texture = ExtResource("1_mx8sn")
+centered = false
+
+[node name="far" type="Sprite2D" parent="Player/Background" unique_id=127040044]
+position = Vector2(-1316, -722)
+texture = ExtResource("5_klq6b")
+centered = false
+
+[node name="near" type="Sprite2D" parent="Player/Background" unique_id=2035223528]
+position = Vector2(-1316, -722)
+texture = ExtResource("6_b121j")
+centered = false
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1702231376]
 tile_set = SubResource("TileSet_2r41h")
