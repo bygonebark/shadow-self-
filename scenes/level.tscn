@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cag71hrc543ls"]
+
+[ext_resource type="Texture2D" path="res://assets/background/sky.png" id="1_w8frs"]
+[ext_resource type="Texture2D" path="res://assets/background/hills_far.png" id="2_mx8sn"]
+[ext_resource type="Texture2D" path="res://assets/background/hills_near.png" id="3_ppgk2"]
+[ext_resource type="PackedScene" uid="uid://dulwjyq8fwy3u" path="res://scenes/player.tscn" id="4_ppgk2"]
+[ext_resource type="Texture2D" uid="uid://bkeai07c20o3e" path="res://sprites/tile_dirt.png" id="5_2r41h"]
+[ext_resource type="Texture2D" uid="uid://cofwnwyo0psr0" path="res://sprites/tile_grass.png" id="6_2r41h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_klq6b"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b121j"]
+texture = ExtResource("5_2r41h")
+0:0/size_in_atlas = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8c41q"]
+texture = ExtResource("6_2r41h")
+0:0/size_in_atlas = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(64, 64, -64, 64, -64, -64, 64, -64)
+
+[sub_resource type="TileSet" id="TileSet_2r41h"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_b121j")
+sources/1 = SubResource("TileSetAtlasSource_8c41q")
+
+[node name="Level" type="Node2D" unique_id=1696018824]
+
+[node name="Background" type="Node2D" parent="." unique_id=2081392913]
+
+[node name="sky" type="Sprite2D" parent="Background" unique_id=1367608088]
+position = Vector2(44, 111)
+texture = ExtResource("1_w8frs")
+centered = false
+
+[node name="far" type="Sprite2D" parent="Background" unique_id=219521794]
+position = Vector2(-572, -766)
+texture = ExtResource("2_mx8sn")
+centered = false
+
+[node name="near" type="Sprite2D" parent="Background" unique_id=1498043635]
+position = Vector2(-570, -772)
+texture = ExtResource("3_ppgk2")
+centered = false
+
+[node name="Ground" type="Node2D" parent="." unique_id=197696648]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1234626599]
+shape = SubResource("RectangleShape2D_klq6b")
+
+[node name="Player" parent="." unique_id=941967920 instance=ExtResource("4_ppgk2")]
+position = Vector2(-676, -332)
+collision_layer = 3
+collision_mask = 3
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=808860695]
+position = Vector2(-7, 2)
+position_smoothing_enabled = true
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1702231376]
+tile_set = SubResource("TileSet_2r41h")
+format = 2
+layer_0/tile_data = PackedInt32Array(65531, 1, 0, 65532, 1, 0, 65533, 1, 0, 65534, 1, 0, 65535, 1, 0, 0, 1, 0, 1, 1, 0, 2, 1, 0, 3, 1, 0, 4, 1, 0, 5, 1, 0, 7, 1, 0, 8, 1, 0, 6, 1, 0, 65529, 1, 0, 65530, 1, 0, 65525, 1, 0, 65526, 1, 0, 65527, 1, 0, 65528, 1, 0, 9, 1, 0, 10, 1, 0, 11, 1, 0, 12, 1, 0, 13, 1, 0, 65524, 1, 0, 65523, 1, 0, 65522, 1, 0, 131058, 0, 0, 131059, 0, 0, 131060, 0, 0, 131061, 0, 0, 131062, 0, 0, 196599, 0, 0, 196600, 0, 0, 196601, 0, 0, 196602, 0, 0, 196603, 0, 0, 196604, 0, 0, 196605, 0, 0, 196606, 0, 0, 196607, 0, 0, 131072, 0, 0, 131073, 0, 0, 65537, 0, 0, 65536, 0, 0, 131071, 0, 0, 131070, 0, 0, 131069, 0, 0, 131068, 0, 0, 131067, 0, 0, 131066, 0, 0, 131065, 0, 0, 131064, 0, 0, 131063, 0, 0, 196596, 0, 0, 196595, 0, 0, 196594, 0, 0, 196597, 0, 0, 196598, 0, 0, 262134, 0, 0, 262135, 0, 0, 262136, 0, 0, 262133, 0, 0, 262132, 0, 0, 262131, 0, 0, 262137, 0, 0, 262138, 0, 0, 262139, 0, 0, 262140, 0, 0, 262141, 0, 0, 262142, 0, 0, 262143, 0, 0, 262130, 0, 0, 196608, 0, 0, 65538, 0, 0, 131074, 0, 0, 196610, 0, 0, 196609, 0, 0, 196611, 0, 0, 196612, 0, 0, 196613, 0, 0, 131076, 0, 0, 131075, 0, 0, 65539, 0, 0, 65540, 0, 0, 65541, 0, 0, 131077, 0, 0, 131078, 0, 0, 65542, 0, 0, 196614, 0, 0, 196615, 0, 0, 131079, 0, 0, 131080, 0, 0, 65543, 0, 0, 65544, 0, 0, 65545, 0, 0, 65546, 0, 0, 65547, 0, 0, 65548, 0, 0, 65549, 0, 0, 131085, 0, 0, 196621, 0, 0, 196620, 0, 0, 196619, 0, 0, 131083, 0, 0, 131082, 0, 0, 131081, 0, 0, 196616, 0, 0, 196617, 0, 0, 196618, 0, 0, 131084, 0, 0)
