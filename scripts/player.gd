@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-@export var speed := 220.0
-@export var jump_force := 500.0
+@export var speed := 350.0
+@export var jump_force := 000.0
 
 func _physics_process(delta):
 	velocity += get_gravity() * delta

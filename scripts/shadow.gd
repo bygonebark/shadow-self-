@@ -2,22 +2,20 @@ extends Area2D
 
 @export var player: CharacterBody2D
 @export var mind_icon: TextureRect
-@export var follow_speed := 80.0    # when you move away
-@export var approach_speed := 50.0   # when you walk back towards it
-@export var lit_boost := 2         # faster while you're lit
+@export var follow_speed := 150.0    # when you move away
+@export var approach_speed := 80.0   # when you walk back towards it
+@export var lit_boost := 1.4         # faster while you're lit
 @export var max_gap := 300.0
 @export var head_start := 1.0
-@export var start_distance := 140.0
-var start := Vector2.ZERO
-var ground_y := 0.0
-var moving := false
+
+var ahead: Array[Vector2] = []    # route from the shadow to you
+var behind: Array[Vector2] = []   # route the shadow has already covered
 var lit := false
 var caught := false
 
 func _ready():
-	start = player.global_position
-	ground_y = start.y
-	global_position = Vector2(start.x - 140, start.y)
+	ahead.append(player.global_position)
+	global_position = player.global_position + Vector2(-140, 0)
 	hide()
 	play_sound($Heartbeat, "heartbeat_slow")
 
@@ -30,35 +28,81 @@ func _physics_process(delta):
 	if now_lit != lit:
 		set_lit(now_lit)
 
-	if player.is_on_floor():
-		ground_y = player.global_position.y
-	global_position.y = ground_y
+	record_route()
 
 	if head_start > 0:
 		head_start -= delta
 		return
 	show()
 
-	var gap := player.global_position.x - global_position.x
 	var speed := follow_speed
-	if player.velocity.x * gap < 0:
+	if player.velocity.x * (player.global_position.x - global_position.x) < 0:
 		speed = approach_speed
-	elif abs(gap) > max_gap:
+	elif route_length() > max_gap:
 		speed = 300.0
 	if lit:
 		speed *= lit_boost
 
-	var before := global_position.x
-	global_position.x = move_toward(before, player.global_position.x, speed * delta)
-	animate(global_position.x - before)
+	var before := global_position
+	var step: float = speed * delta
+	while step > 0 and not ahead.is_empty():
+		var distance := global_position.distance_to(ahead[0])
+		if distance <= step:
+			global_position = ahead.pop_front()
+			behind.append(global_position)
+			step -= distance
+		else:
+			global_position = global_position.move_toward(ahead[0], step)
+			step = 0
+	if behind.size() > 600:
+		behind.pop_front()
+	animate(global_position - before)
 
 	if overlaps_body(player):
 		catch_player()
 
-func animate(movement: float):
-	var anim := "run" if abs(movement) > 0.1 else "idle"
-	if abs(movement) > 0.1:
-		$AnimatedSprite2D.flip_h = movement < 0
+func record_route():
+	var p := player.global_position
+
+	# You came back to a spot on the route: cut off the detour.
+	var length := 0.0
+	var cut := -1
+	for i in range(ahead.size() - 1, -1, -1):
+		if i < ahead.size() - 1:
+			length += ahead[i].distance_to(ahead[i + 1])
+		if length > 80 and ahead[i].distance_to(p) < 24:
+			cut = i
+
+	if cut >= 0:
+		ahead.resize(cut + 1)
+	elif route_length() > 80:
+		# You got past the shadow: it turns back.
+		for i in behind.size():
+			if behind[i].distance_to(p) < 24:
+				ahead = behind.slice(i)
+				ahead.reverse()
+				behind.resize(i)
+				break
+
+	if ahead.is_empty() or ahead.back().distance_to(p) > 8:
+		ahead.append(p)
+
+func route_length() -> float:
+	var total := 0.0
+	var from := global_position
+	for point in ahead:
+		total += from.distance_to(point)
+		from = point
+	return total
+
+func animate(movement: Vector2):
+	var anim := "idle"
+	if abs(movement.y) > 0.5:
+		anim = "jump"
+	elif abs(movement.x) > 0.1:
+		anim = "run"
+	if abs(movement.x) > 0.1:
+		$AnimatedSprite2D.flip_h = movement.x < 0
 	$AnimatedSprite2D.play(anim + ("_enraged" if lit else ""))
 
 func set_lit(value: bool):
