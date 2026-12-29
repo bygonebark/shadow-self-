@@ -4,13 +4,21 @@
 [ext_resource type="Texture2D" uid="uid://co8f3arie62r6" path="res://sprites/searchlight_mount.png" id="3_klq6b"]
 [ext_resource type="Script" uid="uid://ct77omvww2ovy" path="res://scripts/lamp.gd" id="3_t1rx8"]
 [ext_resource type="Texture2D" uid="uid://bgxfvorhjelkq" path="res://sprites/sweep_beam.png" id="4_b121j"]
-[ext_resource type="PackedScene" uid="uid://dulwjyq8fwy3u" path="res://scenes/player.tscn" id="4_ppgk2"]
+[ext_resource type="PackedScene" uid="uid://c53pmpfabkkuu" path="res://scenes/player.tscn" id="4_ppgk2"]
 [ext_resource type="Texture2D" uid="uid://bkeai07c20o3e" path="res://sprites/tile_dirt.png" id="5_2r41h"]
 [ext_resource type="Texture2D" uid="uid://buywkjuejxbnd" path="res://background/hills_far.png" id="5_klq6b"]
 [ext_resource type="Texture2D" uid="uid://c12ukcef802ya" path="res://sprites/searchlight_head.png" id="5_olg7q"]
 [ext_resource type="Texture2D" uid="uid://cofwnwyo0psr0" path="res://sprites/tile_grass.png" id="6_2r41h"]
 [ext_resource type="Texture2D" uid="uid://cy64vgto0tl2m" path="res://background/hills_near.png" id="6_b121j"]
 [ext_resource type="Texture2D" uid="uid://cbd5sofscyksj" path="res://sprites/light_pool.png" id="6_t1rx8"]
+[ext_resource type="Script" uid="uid://cb272dtvgm3uq" path="res://scripts/shadow.gd" id="12_82cfe"]
+[ext_resource type="Texture2D" uid="uid://cam22v1ycgr01" path="res://sprites/shadow_idle.png" id="12_ux5qa"]
+[ext_resource type="Texture2D" uid="uid://dabegyiuj7eht" path="res://sprites/shadow_idle_enraged.png" id="13_82cfe"]
+[ext_resource type="Texture2D" uid="uid://bm7tl25cypbbs" path="res://sprites/shadow_jump.png" id="14_gunhw"]
+[ext_resource type="Texture2D" uid="uid://dv6upoatt0h06" path="res://sprites/shadow_jump_enraged.png" id="15_8gofh"]
+[ext_resource type="Texture2D" uid="uid://dbnvf4bvy6f0i" path="res://sprites/shadow_run.png" id="16_h6wmr"]
+[ext_resource type="Texture2D" uid="uid://owq2mx7s3xeq" path="res://sprites/shadow_run_enraged.png" id="17_pqd0y"]
+[ext_resource type="Texture2D" uid="uid://chh0vrboc0egd" path="res://ui/mind_calm.png" id="19_gunhw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b121j"]
 texture = ExtResource("5_2r41h")
@@ -29,6 +37,141 @@ tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_b121j")
 sources/1 = SubResource("TileSetAtlasSource_8c41q")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5k0ak"]
+atlas = ExtResource("12_ux5qa")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wu01b"]
+atlas = ExtResource("12_ux5qa")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ies3"]
+atlas = ExtResource("13_82cfe")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xy2fk"]
+atlas = ExtResource("13_82cfe")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmcjb"]
+atlas = ExtResource("14_gunhw")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_556r4"]
+atlas = ExtResource("15_8gofh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7agi7"]
+atlas = ExtResource("16_h6wmr")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kih21"]
+atlas = ExtResource("16_h6wmr")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3o6u"]
+atlas = ExtResource("16_h6wmr")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2e2fo"]
+atlas = ExtResource("16_h6wmr")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gur6y"]
+atlas = ExtResource("17_pqd0y")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3why"]
+atlas = ExtResource("17_pqd0y")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_asl66"]
+atlas = ExtResource("17_pqd0y")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jdvr"]
+atlas = ExtResource("17_pqd0y")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q4oe8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5k0ak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wu01b")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ies3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xy2fk")
+}],
+"loop": 1,
+"name": &"idle_enraged",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmcjb")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_556r4")
+}],
+"loop": 1,
+"name": &"jump_enraged",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7agi7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kih21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3o6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2e2fo")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gur6y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3why")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_asl66")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jdvr")
+}],
+"loop": 1,
+"name": &"run_enraged",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_535f6"]
+radius = 16.0
+height = 122.0
 
 [node name="Level" type="Node2D" unique_id=1696018824]
 
@@ -89,8 +232,7 @@ collision_layer = 3
 collision_mask = 3
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=808860695]
-position = Vector2(300, -172)
-zoom = Vector2(1.27, 1.27)
+position = Vector2(-287, -185)
 
 [node name="Background" type="Node2D" parent="Player" unique_id=2081392913]
 z_index = -2
@@ -99,17 +241,20 @@ position = Vector2(1110, 266)
 scale = Vector2(1.2, 1.2)
 
 [node name="sky" type="Sprite2D" parent="Player/Background" unique_id=364427828]
-position = Vector2(-1316, -722)
+position = Vector2(-1965.8333, -825.00006)
+scale = Vector2(1.248047, 1.2395833)
 texture = ExtResource("1_mx8sn")
 centered = false
 
 [node name="far" type="Sprite2D" parent="Player/Background" unique_id=127040044]
-position = Vector2(-1316, -722)
+position = Vector2(-1962.4996, -820.8333)
+scale = Vector2(1.2513021, 1.2395831)
 texture = ExtResource("5_klq6b")
 centered = false
 
 [node name="near" type="Sprite2D" parent="Player/Background" unique_id=2035223528]
-position = Vector2(-1316, -722)
+position = Vector2(-1958.3333, -820.8333)
+scale = Vector2(1.2460938, 1.255787)
 texture = ExtResource("6_b121j")
 centered = false
 
@@ -117,3 +262,35 @@ centered = false
 tile_set = SubResource("TileSet_2r41h")
 format = 2
 layer_0/tile_data = PackedInt32Array(65531, 1, 0, 65532, 1, 0, 65533, 1, 0, 65534, 1, 0, 65535, 1, 0, 0, 1, 0, 1, 1, 0, 2, 1, 0, 3, 1, 0, 4, 1, 0, 5, 1, 0, 7, 1, 0, 8, 1, 0, 6, 1, 0, 65529, 1, 0, 65530, 1, 0, 65525, 1, 0, 65526, 1, 0, 65527, 1, 0, 65528, 1, 0, 9, 1, 0, 10, 1, 0, 11, 1, 0, 12, 1, 0, 13, 1, 0, 65524, 1, 0, 65523, 1, 0, 65522, 1, 0, 131058, 0, 0, 131059, 0, 0, 131060, 0, 0, 131061, 0, 0, 131062, 0, 0, 196599, 0, 0, 196600, 0, 0, 196601, 0, 0, 196602, 0, 0, 196603, 0, 0, 196604, 0, 0, 196605, 0, 0, 196606, 0, 0, 196607, 0, 0, 131072, 0, 0, 131073, 0, 0, 65537, 0, 0, 65536, 0, 0, 131071, 0, 0, 131070, 0, 0, 131069, 0, 0, 131068, 0, 0, 131067, 0, 0, 131066, 0, 0, 131065, 0, 0, 131064, 0, 0, 131063, 0, 0, 196596, 0, 0, 196595, 0, 0, 196594, 0, 0, 196597, 0, 0, 196598, 0, 0, 262134, 0, 0, 262135, 0, 0, 262136, 0, 0, 262133, 0, 0, 262132, 0, 0, 262131, 0, 0, 262137, 0, 0, 262138, 0, 0, 262139, 0, 0, 262140, 0, 0, 262141, 0, 0, 262142, 0, 0, 262143, 0, 0, 262130, 0, 0, 196608, 0, 0, 65538, 0, 0, 131074, 0, 0, 196610, 0, 0, 196609, 0, 0, 196611, 0, 0, 196612, 0, 0, 196613, 0, 0, 131076, 0, 0, 131075, 0, 0, 65539, 0, 0, 65540, 0, 0, 65541, 0, 0, 131077, 0, 0, 131078, 0, 0, 65542, 0, 0, 196614, 0, 0, 196615, 0, 0, 131079, 0, 0, 131080, 0, 0, 65543, 0, 0, 65544, 0, 0, 65545, 0, 0, 65546, 0, 0, 65547, 0, 0, 65548, 0, 0, 65549, 0, 0, 131085, 0, 0, 196621, 0, 0, 196620, 0, 0, 196619, 0, 0, 131083, 0, 0, 131082, 0, 0, 131081, 0, 0, 196616, 0, 0, 196617, 0, 0, 196618, 0, 0, 131084, 0, 0)
+
+[node name="shadow" type="Area2D" parent="." unique_id=1107238138 node_paths=PackedStringArray("player", "mind_icon")]
+script = ExtResource("12_82cfe")
+player = NodePath("../Player")
+mind_icon = NodePath("../HUD/MindIcon")
+head_start = 10.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="shadow" unique_id=1760365118]
+position = Vector2(-5, -7)
+sprite_frames = SubResource("SpriteFrames_q4oe8")
+animation = &"run_enraged"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="shadow" unique_id=684496192]
+position = Vector2(19, -2)
+shape = SubResource("CapsuleShape2D_535f6")
+
+[node name="Heartbeat" type="AudioStreamPlayer" parent="shadow" unique_id=568810921]
+
+[node name="Sfx" type="AudioStreamPlayer" parent="shadow" unique_id=1993959005]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=44532804]
+offset = Vector2(30, 30)
+transform = Transform2D(1, 0, 0, 1, 30, 30)
+
+[node name="MindIcon" type="TextureRect" parent="HUD" unique_id=423292508]
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 126.0
+offset_bottom = 126.0
+offset_transform_enabled = true
+texture = ExtResource("19_gunhw")

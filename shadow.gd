@@ -17,7 +17,7 @@ func _physics_process(delta):
 	if head_start > 0:
 		head_start -= delta
 		return
-	var step := slow_speed * (2.0 if lit else 1.0) * delta
+	var step: float = slow_speed * (2.0 if lit else 1.0) * delta
 	while step > 0 and not path.is_empty():
 		var distance := global_position.distance_to(path[0])
 		if distance <= step:
