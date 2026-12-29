@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://d35axugssg4mn" path="res://scenes/dog.tscn" id="22_pqd0y"]
 [ext_resource type="Texture2D" uid="uid://bh6s7ag3dh2le" path="res://sprites/home.png" id="22_wu01b"]
 [ext_resource type="Texture2D" uid="uid://bd6v7ud70rw6u" path="res://sprites/lamp_post.png" id="23_5k0ak"]
+[ext_resource type="Script" uid="uid://g5h4wrk21alp" path="res://scripts/intro.gd" id="25_3ies3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b121j"]
 texture = ExtResource("5_2r41h")
@@ -384,3 +385,10 @@ shape = SubResource("CapsuleShape2D_535f6")
 [node name="Heartbeat" type="AudioStreamPlayer" parent="shadow" unique_id=568810921]
 
 [node name="Sfx" type="AudioStreamPlayer" parent="shadow" unique_id=1993959005]
+
+[node name="Intro" type="CanvasLayer" parent="." unique_id=385099330 node_paths=PackedStringArray("shadow")]
+layer = 2
+script = ExtResource("25_3ies3")
+shadow = NodePath("../shadow")
+intro_time = 10.0
+retry_time = 4.0
