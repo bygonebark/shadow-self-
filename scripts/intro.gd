@@ -43,7 +43,7 @@ func start_music():
 	var music := AudioStreamPlayer.new()
 	music.name = "Music"
 	music.stream = load("res://sounds/music_loop.wav")
-	music.volume_db = -10.0
+	music.volume_db = -20.0
 	music.autoplay = true
 	music.finished.connect(music.play)   # loops the track
 	get_tree().root.add_child.call_deferred(music)
