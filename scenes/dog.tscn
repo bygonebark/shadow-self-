@@ -1,30 +1,27 @@
 [gd_scene format=3 uid="uid://d35axugssg4mn"]
 
-[ext_resource type="Texture2D" uid="uid://ocwr3fi5fdcp" path="res://sprites/dog_run.png" id="1_on80e"]
 [ext_resource type="Script" uid="uid://cf1urts4osenv" path="res://scripts/dog.gd" id="1_vwjdu"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vwjdu"]
-atlas = ExtResource("1_on80e")
-region = Rect2(0, 0, 128, 128)
+[ext_resource type="Texture2D" uid="uid://jhrhr8qqf2hw" path="res://sprites/dog_walk.png" id="2_vwjdu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjqk5"]
-atlas = ExtResource("1_on80e")
-region = Rect2(128, 0, 128, 128)
+atlas = ExtResource("2_vwjdu")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gmowd"]
-atlas = ExtResource("1_on80e")
-region = Rect2(256, 0, 128, 128)
+atlas = ExtResource("2_vwjdu")
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tpbal"]
-atlas = ExtResource("1_on80e")
-region = Rect2(384, 0, 128, 128)
+atlas = ExtResource("2_vwjdu")
+region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_iaoh4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_iaoh4"]
+atlas = ExtResource("2_vwjdu")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cisot"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vwjdu")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qjqk5")
 }, {
@@ -33,6 +30,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tpbal")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iaoh4")
 }],
 "loop": 1,
 "name": &"default",
@@ -40,16 +40,17 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i2xh6"]
-size = Vector2(123, 71.25)
+size = Vector2(87, 71)
 
 [node name="Dog" type="Area2D" unique_id=1265177120]
 script = ExtResource("1_vwjdu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=241133164]
-sprite_frames = SubResource("SpriteFrames_iaoh4")
-frame = 1
-frame_progress = 0.9083712
+position = Vector2(19.750002, 13.750001)
+scale = Vector2(3.2031252, 2.453125)
+sprite_frames = SubResource("SpriteFrames_cisot")
+frame_progress = 0.18447085
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1967199687]
-position = Vector2(2, 6)
+position = Vector2(24.5, 18.5)
 shape = SubResource("RectangleShape2D_i2xh6")
